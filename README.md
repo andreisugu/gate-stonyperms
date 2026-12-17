@@ -1,8 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/golem-gem.svg" alt="StonyPerms golem gem" width="160" height="160" />
-
-# Gate StonyPerms
+<h1>
+  <img src="docs/assets/golem-gem.svg" alt="StonyPerms golem gem" width="160" height="160" /><br />
+  Gate StonyPerms
+</h1>
 
 **Contextual permissions engine, multi-backend storage (`JSON`, `SQLite`, `MariaDB/MySQL`, `PostgreSQL`), StonyPermsWeb suite, and scoped HTTP + SSE platform for Minekube Gate.**
 
