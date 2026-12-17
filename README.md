@@ -328,17 +328,20 @@ if mgr := stonyperms.GetManager(); mgr != nil {
 ## 🔖 Versioning
 
 Gate, Pumpkin and Java release as one family: one release names the same version in all
-three repositories. [`VERSION`](VERSION) at the repository root is the source of truth, and
-`Version` in [`version.go`](version.go) mirrors it — `version_test.go` fails when the two
-disagree. `scripts/check-version.sh` compares the file against
-[`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin) and
-[`stonyperms-java`](https://github.com/andreisugu/stonyperms-java): no argument reads GitHub
-`main` (what CI runs), `--local` reads the checkouts next to this one.
+three repositories, and the **tag** is that version — nothing stores it. A build derives it
+from git: `0.4.0` exactly on `v0.4.0`, `0.4.0-dev.3+gabc1234` three commits later,
+`0.0.0-dev+gabc1234` with no reachable tag, and `-dirty` for a working copy.
+
+Gate cannot be stamped with `-ldflags`, because it is a library compiled into someone else's
+proxy. [`Version()`](version.go) reports the version from `debug.ReadBuildInfo()` — the tag
+the consumer pinned — and `(devel)` in a test binary, which is reported as such rather than
+faked. [`scripts/check-release-parity.sh`](scripts/check-release-parity.sh) `v0.4.0` asks
+GitHub whether all three repositories carry the tag, and names the ones that do not;
+`--local` checks the sibling checkouts. See [`docs/versioning.md`](docs/versioning.md).
 
 The shared spec schema (`spec/SPEC.md`, `schemaVersion = 1`) and the config schema
 (`CurrentConfigVersion = 4`) are data-contract versions, not the product version, and are
-never compared with it. Bumping means editing all three `VERSION` files in one change set —
-see [`docs/versioning.md`](docs/versioning.md).
+never compared with it.
 
 ---
 

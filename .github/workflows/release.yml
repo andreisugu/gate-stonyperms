@@ -56,17 +56,11 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "TAG=$tag" >> "$GITHUB_ENV"
 
-      # The tag names the release; VERSION names what every build here carries. The lockstep
-      # `version` job in ci.yml is what holds the three repositories together, so a tagged
-      # build that disagrees with the file is reported rather than silently renamed.
-      - name: Check tag against VERSION
-        shell: bash
-        run: |
-          set -euo pipefail
-          file_version=$(tr -d '[:space:]' < VERSION)
-          if [[ "$file_version" != "$VERSION" ]]; then
-            echo "::warning::tag $TAG does not match the VERSION file's '$file_version'"
-          fi
+      # There is no file to compare the tag with any more: the build derives its number from
+      # git, so this asserts that the tag being released is the version this commit builds as.
+      # The `version` job in ci.yml makes the same assertion on every tag build.
+      - name: Assert the tag names the version this commit builds as
+        run: ./scripts/git-version.sh --tag "$TAG"
 
       - name: Verify spec checksums
         run: (cd spec && sha256sum -c SHA256SUMS)
@@ -91,6 +85,18 @@ jobs:
           short_sha="${GITHUB_SHA:0:7}"
           built_at=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          # The change history `--generate-notes` used to supply, one click away. The tag
+          # before this one is whatever `git describe` finds behind the tagged commit; a first
+          # release has none, and then the line is left out rather than left empty.
+          previous_tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "${TAG}^" 2>/dev/null || true)
+          if [[ -z "$previous_tag" ]]; then
+            # A rewritten history can leave the previous release on a commit this tag does not
+            # descend from, and GitHub compares any two refs, so the tag itself still names it:
+            # fall back to the highest v tag that is not this one.
+            previous_tag=$(git tag --list 'v[0-9]*' --sort=-v:refname |
+              awk -v current="$TAG" '$0 != current { print; exit }' || true)
+          fi
 
           # Only push events carry head_commit, and a tag push carries one without a message,
           # so the payload is tried first and the API answers for everything else. The subject
@@ -137,9 +143,13 @@ jobs:
             printf '### What the release carries\n\n'
             printf 'No assets, and no digest table, because there are no bytes to identify. The release\n'
             printf "is the tag: \`go get github.com/andreisugu/gate-stonyperms@%s\` resolves to the\n" "$TAG"
-            printf "commit above, and the \`version\` job in CI keeps that number equal in all three\n"
-            printf 'repositories. There is no nightly channel for the same reason - see\n'
-            printf 'docs/versioning.md.\n'
+            printf 'commit above, and every build in the family derives its version from the tag it\n'
+            printf 'sits on, so one tag names one number in all three repositories. There is no nightly\n'
+            printf 'channel for the same reason - see docs/versioning.md.\n'
+            if [[ -n "$previous_tag" ]]; then
+              printf '\n**Full changelog**: %s/%s/compare/%s...%s\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous_tag" "$TAG"
+            fi
           } > body.md
           cat body.md
 

@@ -3,6 +3,10 @@ name: CI
 on:
   push:
     branches: [main]
+    # The tag is the version, so the `version` job has to see tag builds: that is where it
+    # asserts that a tag reports its own number, which replaced keeping three VERSION files
+    # equal. See docs/versioning.md.
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -33,11 +37,25 @@ jobs:
         with:
           version: v2.15.0
 
-  # Gate, Pumpkin and Java release one version number. The script fetches the other two
-  # VERSION files over HTTPS instead of checking those repositories out, so this job needs
-  # no sibling checkout, no toolchain, and finishes in seconds. See docs/versioning.md.
+  # The tag is the version: nothing in this repository stores the number, so this job derives
+  # it from git, prints it, and validates that what came out is a version at all. On a tag
+  # build it also requires the derived version to be the tag's own, which is the enforcement
+  # that replaced comparing VERSION files across the three repositories. See
+  # docs/versioning.md.
   version:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: scripts/check-version.sh
+        with:
+          # git describe needs the tags and the history behind HEAD. A shallow checkout
+          # cannot answer, and scripts/git-version.sh says so instead of returning a 0.0.0
+          # that would look like an untagged build.
+          fetch-depth: 0
+      - name: Derive the version from git
+        run: |
+          set -euo pipefail
+          version=$(./scripts/git-version.sh)
+          echo "version: $version"
+      - name: A tag build reports the version its tag names
+        if: github.ref_type == 'tag'
+        run: ./scripts/git-version.sh --tag "$GITHUB_REF_NAME"

@@ -221,7 +221,7 @@ var Plugin = proxy.Plugin{
 			BaseURL:       webBaseURL,
 			DefaultGroup:  cfg.DefaultGroup,
 			LiveSave:      apiStarted,
-			PluginVersion: Version,
+			PluginVersion: Version(),
 		})
 
 		var serverNames []string
