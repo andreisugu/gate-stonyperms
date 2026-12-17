@@ -282,10 +282,17 @@
     return JSON.parse(new TextDecoder().decode(buf));
   }
 
+  // Hosts that only serve this file tree: there is no API behind them, so the editor stays
+  // on portable sp1_/sp2_ codes. Gate serving web/ from its own port is not one of these.
+  const STATIC_APP_HOSTS = ['github.io', 'stonyperms.192015145.xyz'];
+
+  function isStaticAppHost(hostname) {
+    return STATIC_APP_HOSTS.some(suffix => hostname === suffix || hostname.endsWith(`.${suffix}`));
+  }
+
   function resolveApiOrigin(explicitApi) {
     if (explicitApi) return explicitApi.replace(/\/$/, '');
-    const h = window.location.hostname;
-    if (h.endsWith('github.io')) return '';
+    if (isStaticAppHost(window.location.hostname)) return '';
     return window.location.origin;
   }
 

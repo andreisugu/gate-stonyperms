@@ -23,7 +23,7 @@ import (
 
 const (
 	// DefaultPublicWebURL is the public fallback web editor origin when Gate's HTTP server is disabled.
-	DefaultPublicWebURL = "https://andreisugu.github.io/gate-stonyperms"
+	DefaultPublicWebURL = "https://stonyperms.192015145.xyz"
 
 	// PortableCodePrefix identifies client-generated full-snapshot gzipped+base64url editor payloads.
 	PortableCodePrefix = "sp1_"
