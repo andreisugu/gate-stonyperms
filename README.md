@@ -37,10 +37,10 @@
 - **Exact, Wildcard, Shorthand & Regex Evaluation:** Resolves exact nodes (`gate.command.server`), sub-wildcards (`gate.command.*`, `*`), explicit `false` denials, shorthand expansion (`{a,b}`, `(a|b)`, `{1-5}`), RE2 regular expressions (`r=...`), deterministic context-specificity tie-breaking, and circular inheritance protection.
 - **Primary Group Calculation & Tracks:** Supports `stored`, `parents-by-weight`, and `all-parents-by-weight` primary group resolution alongside ordered promotion tracks (`promote`, `demote`, `settrack`, `cleartrack`), cascading group rename (`/sp group <group> rename <new>`), and atomic track rename (`/sp track <track> rename <new>`).
 - **Dynamic Contexts, Temp Modifiers & Affix Stacking:** Per-server contexts (`server=lobby`) and expiring nodes/parents/meta/prefixes/suffixes with `accumulate`, `replace`, and `deny` collision modifiers, plus optional priority-ordered prefix/suffix stacking with custom spacers and deduplication.
-- **Multi-Backend Storage (`json`, `sqlite`, `mariadb`/`mysql`, `postgresql`):** Crash-safe atomic flat-file JSON by default or pure-Go (`CGO_ENABLED=0`) SQL databases implementing the canonical schema v1 defined in [`spec/SPEC.md`](spec/SPEC.md) — interoperable with [`stonyperms-bridge`](https://github.com/andreisugu/stonyperms-bridge) standalone mode.
+- **Multi-Backend Storage (`json`, `sqlite`, `mariadb`/`mysql`, `postgresql`):** Crash-safe atomic flat-file JSON by default or pure-Go (`CGO_ENABLED=0`) SQL databases implementing the canonical schema v1 defined in [`spec/SPEC.md`](spec/SPEC.md) — interoperable with [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) standalone mode.
 - **v0.2 Scoped HTTP API & Live SSE Stream:** Opt-in cross-server synchronization (`GET /v1/events` SSE invalidation, `ETag` snapshots, batch queries, idempotent audited writes, and multi-token rotation) for Paper, Fabric, web stores, and stats pipelines.
 - **Built-In StonyPermsWeb Suite ([`andreisugu.github.io/gate-stonyperms`](https://andreisugu.github.io/gate-stonyperms/)):** Embedded (`//go:embed`) & GitHub-Pages-hosted Web Permissions Editor (`/sp editor`), Verbose Viewer (`/sp verbose record` + `paste`), Permission Tree Viewer (`/sp tree`), built-in Wiki, and `Ctrl+K` quick search with one-click **Live Save** and portable `sp1_` `/sp applyedits` codes.
-- **Cross-Language Conformance Spec (`spec/`):** Shared evaluation fixtures, mutation vectors, SQL schema v1, and SHA-256 manifest verified in CI alongside [`stonyperms-bridge`](https://github.com/andreisugu/stonyperms-bridge).
+- **Cross-Language Conformance Spec (`spec/`):** Shared evaluation fixtures, mutation vectors, SQL schema v1, and SHA-256 manifest verified in CI alongside [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java).
 
 ---
 
@@ -116,7 +116,7 @@ Set `api_editor_public_url` in `config/stonyperms.toml` if Gate sits behind an H
 
 ## 🌉 HTTP API v0.2 & Live SSE
 
-StonyPerms exposes an optional, tailnet/TLS-ready JSON + Server-Sent Events API so backend adapters ([`andreisugu/stonyperms-bridge`](https://github.com/andreisugu/stonyperms-bridge)), web stores, and stats pipelines keep Gate as their **single source of truth**:
+StonyPerms exposes an optional, tailnet/TLS-ready JSON + Server-Sent Events API so backend adapters ([`andreisugu/stonyperms-java`](https://github.com/andreisugu/stonyperms-java)), web stores, and stats pipelines keep Gate as their **single source of truth**:
 
 - **Dual-Tier Scoped Bearer Auth:** Separate read tokens (`api_token_file` / `STONYPERMS_API_TOKEN`) and opt-in write/admin tokens (`api_write_enabled = false` by default, `api_write_token_file` / `STONYPERMS_API_WRITE_TOKEN`). Startup refuses overlapping tokens; read tokens return `403 insufficient_scope` on write or `/v1/logs` routes.
 - **Zero-Downtime Rotation & Rate Limits:** Up to 4 newline-separated tokens per tier (`#` comments ignored) and per-IP token-bucket limits (`60 req/s` burst `120` read; `15 req/s` burst `30` write).
@@ -330,7 +330,7 @@ if mgr := stonyperms.GetManager(); mgr != nil {
 | Project | Role | Stack |
 | :--- | :--- | :--- |
 | **[`gate-stonyperms`](https://github.com/andreisugu/gate-stonyperms)** *(this repo)* | Context-aware permissions, SQL/JSON storage, Web UI & v0.2 HTTP + SSE API | `Go 1.26` |
-| [`stonyperms-bridge`](https://github.com/andreisugu/stonyperms-bridge) | Paper & Fabric standalone/bridge permissions, SQL/JSON, `/spb` & `/sp`, Vault & PAPI | `Java 25` |
+| [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) | Paper & Fabric standalone/bridge permissions, SQL/JSON, `/stonyperms` & `/sp`, Vault & PAPI | `Java 25` |
 | [`gate-bettertab`](https://github.com/andreisugu/gate-bettertab) | Animated RGB / MiniMessage TAB lists, 1.21.2+ sorting, `/nick` & StonyPerms roles | `Go 1.26` |
 | [`gate-discord4gate`](https://github.com/andreisugu/gate-discord4gate) | Bidirectional Discord <> Minecraft chat, slash commands & webhook avatars | `Go 1.26` |
 | [`gate-hybridforwarding`](https://github.com/andreisugu/gate-hybridforwarding) | Per-backend Velocity Modern, Legacy BungeeCord, BungeeGuard & None forwarding | `Go 1.26` |

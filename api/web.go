@@ -57,7 +57,7 @@ func (s *Server) registerWebRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /demo-data.js", s.serveWebAsset("demo-data.js", "application/javascript; charset=utf-8"))
 	mux.HandleFunc("GET /wiki-data.js", s.serveWebAsset("wiki-data.js", "application/javascript; charset=utf-8"))
 
-	// Write-tier session creation & applyedits (used by StonyPermsBridge and automation)
+	// Write-tier session creation & applyedits (used by StonyPerms Java and automation)
 	mux.Handle("POST /v1/editor/sessions", s.writeRoute(s.handleCreateEditorSession, false))
 	mux.Handle("POST /v1/editor/applyedits", s.writeRoute(s.handleApplyEditsAPI, false))
 	mux.Handle("POST /v1/verbose/sessions", s.writeRoute(s.handleCreateVerboseSession, false))

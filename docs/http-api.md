@@ -4,7 +4,7 @@ The optional HTTP API exposes StonyPerms' **evaluated** permission snapshots, li
 
 First-party consumers:
 
-- [`andreisugu/stonyperms-bridge`](https://github.com/andreisugu/stonyperms-bridge) (Paper & Fabric adapters + `/spb` + `StonyPermsBridgeAPI` + Vault / PlaceholderAPI)
+- [`andreisugu/stonyperms-java`](https://github.com/andreisugu/stonyperms-java) (Paper & Fabric adapters + `/stonyperms` + `StonyPermsAPI` + Vault / PlaceholderAPI)
 - Chaonius web profile/stats & PayNow store fulfillment
 
 ## Design principles
@@ -107,7 +107,7 @@ Zero-downtime rotation flow:
 3. Roll out the new token to consumers and restart them.
 4. Remove the old token line from the Gate token file and reload/restart Gate.
 
-> **Important `stonyperms-bridge` compatibility note:** While `gate-stonyperms` supports up to 4 newline-separated tokens in its token files, `stonyperms-bridge` (Paper and Fabric) currently reads each backend token file as a **single-line trimmed string**. Never copy a multi-line proxy rotation file directly onto a Paper or Fabric backend; give each bridge backend its own **single-token `0600` file** (for example, rotating a backend onto a second active line staged on the proxy, then pruning the old line on the proxy).
+> **Important `stonyperms-java` compatibility note:** While `gate-stonyperms` supports up to 4 newline-separated tokens in its token files, `stonyperms-java` (Paper and Fabric) currently reads each backend token file as a **single-line trimmed string**. Never copy a multi-line proxy rotation file directly onto a Paper or Fabric backend; give each bridge backend its own **single-token `0600` file** (for example, rotating a backend onto a second active line staged on the proxy, then pruning the old line on the proxy).
 
 ---
 

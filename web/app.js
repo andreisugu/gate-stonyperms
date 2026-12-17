@@ -699,7 +699,7 @@
           <div class="hero-copy">
             <div class="hero-kicker">Minekube Gate · Paper · Fabric</div>
             <h1>StonyPerms &amp; StonyPermsWeb</h1>
-            <p>Authoritative permissions engine for Gate proxies and backend Minecraft servers via <strong>StonyPermsBridge</strong>. Manage groups, inheritance trees, promotion tracks, contextual nodes, and verbose traces right from your browser.</p>
+            <p>Authoritative permissions engine for Gate proxies and backend Minecraft servers via <strong>StonyPerms Java</strong>. Manage groups, inheritance trees, promotion tracks, contextual nodes, and verbose traces right from your browser.</p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary" id="home-open-demo">View Interactive Demo</button>
               <a href="#/editor" class="btn btn-secondary" data-route="/editor">Web Editor</a>
@@ -728,9 +728,9 @@
             <code>/sp tree [prefix]</code>
           </div>
           <div class="feature-card">
-            <h3>StonyPermsBridge R/W</h3>
-            <p>Sync resolved snapshots, SSE live updates, Vault prefix/suffix chat metadata, and <code>/spb editor</code> across Paper &amp; Fabric.</p>
-            <code>/spb user &lt;player&gt; editor</code>
+            <h3>StonyPerms Java R/W</h3>
+            <p>Sync resolved snapshots, SSE live updates, Vault prefix/suffix chat metadata, and <code>/stonyperms editor</code> across Paper &amp; Fabric.</p>
+            <code>/stonyperms user &lt;player&gt; editor</code>
           </div>
           <div class="feature-card">
             <h3>Track Progressions</h3>
@@ -1553,9 +1553,9 @@
         <a href="https://github.com/andreisugu/gate-stonyperms/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Gate Releases</a>
       </div>
       <div class="feature-card" style="padding:14px">
-        <h3>stonyperms-bridge (Paper / Folia / Fabric)</h3>
-        <p>Cross-server permission &amp; Vault metadata bridge with <code>/spb</code> commands.</p>
-        <a href="https://github.com/andreisugu/stonyperms-bridge/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Bridge Releases</a>
+        <h3>stonyperms-java (Paper / Folia / Fabric)</h3>
+        <p>Cross-server permission &amp; Vault metadata bridge with <code>/stonyperms</code> commands.</p>
+        <a href="https://github.com/andreisugu/stonyperms-java/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Java Releases</a>
       </div>
     `);
   }
