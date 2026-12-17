@@ -2,15 +2,15 @@
 
 <h1>
   <img src="docs/assets/golem-gem.svg" alt="StonyPerms golem gem" width="160" height="160" /><br />
-  Gate StonyPerms
+  StonyPerms Gate
 </h1>
 
 **Contextual permissions engine, multi-backend storage (`JSON`, `SQLite`, `MariaDB/MySQL`, `PostgreSQL`), StonyPermsWeb suite, and scoped HTTP + SSE platform for Minekube Gate.**
 
 <p>
-  <a href="https://github.com/andreisugu/gate-stonyperms/actions/workflows/ci.yml"><img src="https://github.com/andreisugu/gate-stonyperms/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/andreisugu/gate-stonyperms/releases"><img src="https://img.shields.io/github/v/release/andreisugu/gate-stonyperms?style=flat-square&label=Release" alt="Latest Release" /></a>
-  <a href="https://pkg.go.dev/github.com/andreisugu/gate-stonyperms"><img src="https://pkg.go.dev/badge/github.com/andreisugu/gate-stonyperms.svg" alt="Go Reference" /></a>
+  <a href="https://github.com/andreisugu/stonyperms-gate/actions/workflows/ci.yml"><img src="https://github.com/andreisugu/stonyperms-gate/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/andreisugu/stonyperms-gate/releases"><img src="https://img.shields.io/github/v/release/andreisugu/stonyperms-gate?style=flat-square&label=Release" alt="Latest Release" /></a>
+  <a href="https://pkg.go.dev/github.com/andreisugu/stonyperms-gate"><img src="https://pkg.go.dev/badge/github.com/andreisugu/stonyperms-gate.svg" alt="Go Reference" /></a>
   <img src="https://img.shields.io/badge/Go-1.26-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.26" />
   <a href="https://andreisugu.github.io/gate-stonyperms/"><img src="https://img.shields.io/badge/StonyPermsWeb-Live_Demo-94df03?style=flat-square&logoColor=181a1f" alt="StonyPermsWeb" /></a>
   <a href="https://github.com/minekube/gate"><img src="https://img.shields.io/badge/Platform-Minekube_Gate-7c3aed?style=flat-square" alt="Minekube Gate" /></a>
@@ -52,12 +52,12 @@
 ### Using `gate-plugin-builder` / Pelican Egg
 Add to your `plugins.txt` or `GATE_PLUGINS`:
 ```text
-github.com/andreisugu/gate-stonyperms
+github.com/andreisugu/stonyperms-gate
 ```
 
 ### In Go Code
 ```bash
-go get github.com/andreisugu/gate-stonyperms@v0.3.0
+go get github.com/andreisugu/stonyperms-gate@v0.3.0
 ```
 
 ```go
@@ -67,7 +67,7 @@ import (
 	"go.minekube.com/gate/cmd/gate"
 	"go.minekube.com/gate/pkg/edition/java/proxy"
 
-	stonyperms "github.com/andreisugu/gate-stonyperms"
+	stonyperms "github.com/andreisugu/stonyperms-gate"
 )
 
 func main() {
@@ -352,7 +352,7 @@ never compared with it.
 
 | Project | Role | Stack |
 | :--- | :--- | :--- |
-| **[`gate-stonyperms`](https://github.com/andreisugu/gate-stonyperms)** *(this repo)* | Context-aware permissions, SQL/JSON storage, Web UI & v0.2 HTTP + SSE API | `Go 1.26` |
+| **[`stonyperms-gate`](https://github.com/andreisugu/stonyperms-gate)** *(this repo)* | Context-aware permissions, SQL/JSON storage, Web UI & v0.2 HTTP + SSE API | `Go 1.26` |
 | [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) | Paper & Fabric standalone/bridge permissions, SQL/JSON, `/stonyperms` & `/sp`, Vault & PAPI | `Java 25` |
 | [`gate-bettertab`](https://github.com/andreisugu/gate-bettertab) | Animated RGB / MiniMessage TAB lists, 1.21.2+ sorting, `/nick` & StonyPerms roles | `Go 1.26` |
 | [`gate-discord4gate`](https://github.com/andreisugu/gate-discord4gate) | Bidirectional Discord <> Minecraft chat, slash commands & webhook avatars | `Go 1.26` |

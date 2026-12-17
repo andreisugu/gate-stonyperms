@@ -12,7 +12,7 @@ import (
 
 	"go.minekube.com/gate/pkg/command"
 
-	"github.com/andreisugu/gate-stonyperms/manager"
+	"github.com/andreisugu/stonyperms-gate/manager"
 )
 
 const bulkConfirmTTL = 60 * time.Second

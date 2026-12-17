@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/andreisugu/gate-stonyperms/model"
-	"github.com/andreisugu/gate-stonyperms/storage"
+	"github.com/andreisugu/stonyperms-gate/model"
+	"github.com/andreisugu/stonyperms-gate/storage"
 )
 
 func newTestManager(t *testing.T, wrap func(storage.StorageProvider) storage.StorageProvider) *Manager {

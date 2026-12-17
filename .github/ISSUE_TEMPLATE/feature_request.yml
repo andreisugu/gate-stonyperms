@@ -7,7 +7,7 @@ body:
       value: |
         This repository is the reference implementation of a data model two other plugins
         speak, so a proposal that changes the model, the spec or the HTTP API usually becomes
-        a change in `gate-stonyperms`, [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin)
+        a change in `stonyperms-gate`, [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin)
         and [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) together. Say so
         below if that is what you are asking for; it changes the shape of the answer.
 

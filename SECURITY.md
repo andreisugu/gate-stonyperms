@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-StonyPerms is released as one family: [`gate-stonyperms`](https://github.com/andreisugu/gate-stonyperms)
+StonyPerms is released as one family: [`stonyperms-gate`](https://github.com/andreisugu/stonyperms-gate)
 (this repository), [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin) and
 [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java). A release names the same
 version in all three, and only the newest line is supported: currently **0.4.x**.
@@ -24,7 +24,7 @@ Report it privately through GitHub. Do not open a public issue, and do not post 
 Discord.
 
 - **Security** → **Report a vulnerability** on this repository, or open
-  <https://github.com/andreisugu/gate-stonyperms/security/advisories/new> directly.
+  <https://github.com/andreisugu/stonyperms-gate/security/advisories/new> directly.
 
 Private vulnerability reporting is enabled on all three repositories, so the same form exists
 on [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin/security/advisories/new)

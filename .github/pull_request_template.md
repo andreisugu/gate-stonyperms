@@ -23,7 +23,7 @@ If a box cannot be ticked, say which and why in the space below. Reviewers would
 [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin) and
 [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) speak.
 
-- [ ] No: this is internal to `gate-stonyperms`.
+- [ ] No: this is internal to `stonyperms-gate`.
 - [ ] Yes, and the sibling pull requests are linked here:
 - [ ] Yes, and they are not opened yet — this is what they will need.
 

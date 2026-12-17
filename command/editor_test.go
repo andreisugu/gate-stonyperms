@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/andreisugu/gate-stonyperms/manager"
-	"github.com/andreisugu/gate-stonyperms/model"
-	"github.com/andreisugu/gate-stonyperms/storage"
+	"github.com/andreisugu/stonyperms-gate/manager"
+	"github.com/andreisugu/stonyperms-gate/model"
+	"github.com/andreisugu/stonyperms-gate/storage"
 )
 
 func newCommandTestManager(t *testing.T) *manager.Manager {

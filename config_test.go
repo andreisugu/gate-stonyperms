@@ -7,9 +7,9 @@ import (
 
 	"github.com/go-logr/logr"
 
-	"github.com/andreisugu/gate-stonyperms/api"
-	"github.com/andreisugu/gate-stonyperms/manager"
-	"github.com/andreisugu/gate-stonyperms/storage"
+	"github.com/andreisugu/stonyperms-gate/api"
+	"github.com/andreisugu/stonyperms-gate/manager"
+	"github.com/andreisugu/stonyperms-gate/storage"
 )
 
 func TestLoadConfigDefaultsAndNewFields(t *testing.T) {

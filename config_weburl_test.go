@@ -3,7 +3,7 @@ package stonyperms
 import (
 	"testing"
 
-	"github.com/andreisugu/gate-stonyperms/manager"
+	"github.com/andreisugu/stonyperms-gate/manager"
 )
 
 func TestResolveWebBaseURL(t *testing.T) {

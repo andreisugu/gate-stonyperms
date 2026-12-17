@@ -17,11 +17,11 @@ import (
 	c "go.minekube.com/common/minecraft/component"
 	"go.minekube.com/gate/pkg/edition/java/proxy"
 
-	"github.com/andreisugu/gate-stonyperms/api"
-	"github.com/andreisugu/gate-stonyperms/command"
-	"github.com/andreisugu/gate-stonyperms/engine"
-	"github.com/andreisugu/gate-stonyperms/manager"
-	"github.com/andreisugu/gate-stonyperms/storage"
+	"github.com/andreisugu/stonyperms-gate/api"
+	"github.com/andreisugu/stonyperms-gate/command"
+	"github.com/andreisugu/stonyperms-gate/engine"
+	"github.com/andreisugu/stonyperms-gate/manager"
+	"github.com/andreisugu/stonyperms-gate/storage"
 )
 
 var (

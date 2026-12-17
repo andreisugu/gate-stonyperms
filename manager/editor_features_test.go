@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/andreisugu/gate-stonyperms/model"
+	"github.com/andreisugu/stonyperms-gate/model"
 )
 
 func TestBackendCatalogFeedsEditorAutocomplete(t *testing.T) {

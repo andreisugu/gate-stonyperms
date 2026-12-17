@@ -34,7 +34,7 @@ func TestVersionFromBuildInfo(t *testing.T) {
 			info: &debug.BuildInfo{Deps: []*debug.Module{{
 				Path:    modulePath,
 				Version: "v0.4.0",
-				Replace: &debug.Module{Path: "../gate-stonyperms", Version: "(devel)"},
+				Replace: &debug.Module{Path: "../stonyperms-gate", Version: "(devel)"},
 			}}},
 			want: develVersion,
 		},

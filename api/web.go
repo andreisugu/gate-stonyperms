@@ -8,8 +8,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/andreisugu/gate-stonyperms/manager"
-	"github.com/andreisugu/gate-stonyperms/web"
+	"github.com/andreisugu/stonyperms-gate/manager"
+	"github.com/andreisugu/stonyperms-gate/web"
 )
 
 const (

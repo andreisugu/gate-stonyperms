@@ -11,8 +11,8 @@ import (
 	"github.com/google/uuid"
 	"go.minekube.com/gate/pkg/util/permission"
 
-	"github.com/andreisugu/gate-stonyperms/model"
-	"github.com/andreisugu/gate-stonyperms/storage"
+	"github.com/andreisugu/stonyperms-gate/model"
+	"github.com/andreisugu/stonyperms-gate/storage"
 )
 
 func TestManagerPromoteDemote(t *testing.T) {

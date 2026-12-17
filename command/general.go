@@ -9,9 +9,9 @@ import (
 	c "go.minekube.com/common/minecraft/component"
 	"go.minekube.com/gate/pkg/command"
 
-	"github.com/andreisugu/gate-stonyperms/engine"
-	"github.com/andreisugu/gate-stonyperms/manager"
-	"github.com/andreisugu/gate-stonyperms/model"
+	"github.com/andreisugu/stonyperms-gate/engine"
+	"github.com/andreisugu/stonyperms-gate/manager"
+	"github.com/andreisugu/stonyperms-gate/model"
 )
 
 // HandleRoot displays StonyPerms version, stats, and quick overview or specific help page.

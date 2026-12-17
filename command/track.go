@@ -7,7 +7,7 @@ import (
 
 	"go.minekube.com/gate/pkg/command"
 
-	"github.com/andreisugu/gate-stonyperms/manager"
+	"github.com/andreisugu/stonyperms-gate/manager"
 )
 
 // HandleTrackDispatch routes /sp track <track> <subcommand> calls.

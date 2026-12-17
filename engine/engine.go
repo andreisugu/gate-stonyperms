@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/andreisugu/gate-stonyperms/model"
+	"github.com/andreisugu/stonyperms-gate/model"
 )
 
 // CheckResult contains the outcome of a permission evaluation along with explanation.

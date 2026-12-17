@@ -7,8 +7,8 @@ import (
 	c "go.minekube.com/common/minecraft/component"
 	"go.minekube.com/gate/pkg/command"
 
-	"github.com/andreisugu/gate-stonyperms/manager"
-	"github.com/andreisugu/gate-stonyperms/model"
+	"github.com/andreisugu/stonyperms-gate/manager"
+	"github.com/andreisugu/stonyperms-gate/model"
 )
 
 // HandleEditor creates a web permissions editor session and sends a clickable link to chat.

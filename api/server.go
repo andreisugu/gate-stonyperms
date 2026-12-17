@@ -24,7 +24,7 @@ import (
 	"github.com/go-logr/logr"
 	"github.com/google/uuid"
 
-	"github.com/andreisugu/gate-stonyperms/manager"
+	"github.com/andreisugu/stonyperms-gate/manager"
 )
 
 // SchemaVersion is the version of the HTTP contract. It is bumped only for

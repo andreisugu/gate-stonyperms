@@ -1,6 +1,6 @@
 # Versioning
 
-`gate-stonyperms`, `stonyperms-pumpkin` and `stonyperms-java` ship as one family: one release
+`stonyperms-gate`, `stonyperms-pumpkin` and `stonyperms-java` ship as one family: one release
 names the same version in all three repositories. The tag is that number, and nothing else is:
 no `VERSION` file, no constant to edit, no copy that can fall out of step. The current release
 is the tag `v0.4.0`.
@@ -50,7 +50,7 @@ So the number comes from the build itself. A consumer pins this module in `go.mo
 toolchain records that pin in the binary's build info, and [`Version()`](../version.go) reads
 it back with `debug.ReadBuildInfo()`:
 
-- pinned at `github.com/andreisugu/gate-stonyperms v0.4.0` → `0.4.0`, the tag the consumer
+- pinned at `github.com/andreisugu/stonyperms-gate v0.4.0` → `0.4.0`, the tag the consumer
   chose. That is exactly why this is the honest source: it reports the version of the code
   actually linked, not the version of the code we tagged.
 - pinned at a commit → the Go pseudo-version for it, for example
@@ -64,7 +64,7 @@ it back with `debug.ReadBuildInfo()`:
 
 ```bash
 go build -ldflags \
-  '-X github.com/andreisugu/gate-stonyperms.versionOverride=0.4.0-dev.3+gabc1234'
+  '-X github.com/andreisugu/stonyperms-gate.versionOverride=0.4.0-dev.3+gabc1234'
 ```
 
 It is deliberately not the default, and it is not how a release is identified.
@@ -93,7 +93,7 @@ replace it:
 The version is not bumped; it is tagged, in all three repositories, identically:
 
 ```bash
-# in each of gate-stonyperms, stonyperms-pumpkin, stonyperms-java
+# in each of stonyperms-gate, stonyperms-pumpkin, stonyperms-java
 git tag -a v0.4.0 -m 'StonyPerms v0.4.0'
 git push origin v0.4.0
 ```
@@ -129,7 +129,7 @@ wasm components.
 
 | Repository | Versioned tag | Versioned title | Nightly tag | Assets |
 | :--- | :--- | :--- | :--- | :--- |
-| `gate-stonyperms` | `v0.4.0` | `StonyPerms Gate v0.4.0` | none | none |
+| `stonyperms-gate` | `v0.4.0` | `StonyPerms Gate v0.4.0` | none | none |
 | `stonyperms-java` | `v0.4.0` | `StonyPerms Java v0.4.0` | `nightly` | one jar per Gradle module, plus `SHA256SUMS` |
 | `stonyperms-pumpkin` | `v0.4.0` | `StonyPerms Pumpkin v0.4.0` | `nightly` | the wasm component, plus `SHA256SUMS` |
 
@@ -143,7 +143,7 @@ release still speaks schema `1` and reads config schema `4`.
 
 ### There is no asset, and the release is complete anyway
 
-`gate-stonyperms` is a plugin **library** for Minekube Gate, not a server and not a jar. It reaches
+`stonyperms-gate` is a plugin **library** for Minekube Gate, not a server and not a jar. It reaches
 a server by being compiled in: `gate-plugin-builder` reads `plugins.txt`/`GATE_PLUGINS`, fetches
 this module at the tag or commit named there, and links it into a custom Gate binary. The module
 path and the tag are the distribution.
@@ -161,7 +161,7 @@ because each of them produces a file that people install. Gate does not, because
 file:
 
 - GitHub already serves the source of any commit as an archive, so a nightly release would carry a
-  copy of what `https://github.com/andreisugu/gate-stonyperms/archive/<sha>.tar.gz` already is.
+  copy of what `https://github.com/andreisugu/stonyperms-gate/archive/<sha>.tar.gz` already is.
 - A plugin is installed by naming the module in `plugins.txt`/`GATE_PLUGINS`, where a version or a
   commit is pinned. A moving `nightly` tag gives that line nothing to pin.
 - A `nightly` tag is not a version Go resolves: the toolchain reads `vMAJOR.MINOR.PATCH` tags, so a

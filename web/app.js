@@ -1548,9 +1548,9 @@
     openModal('Download StonyPerms Suite', `
       <p style="margin:0;color:var(--text-muted)">Deploy the Minekube Gate proxy module and backend bridge plugins:</p>
       <div class="feature-card" style="padding:14px">
-        <h3>gate-stonyperms (Minekube Gate Proxy + StonyPermsWeb)</h3>
+        <h3>stonyperms-gate (Minekube Gate Proxy + StonyPermsWeb)</h3>
         <p>Core permission engine, JSON storage, HTTP API, CLI commands &amp; embedded web UI.</p>
-        <a href="https://github.com/andreisugu/gate-stonyperms/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Gate Releases</a>
+        <a href="https://github.com/andreisugu/stonyperms-gate/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Gate Releases</a>
       </div>
       <div class="feature-card" style="padding:14px">
         <h3>stonyperms-java (Paper / Folia / Fabric)</h3>

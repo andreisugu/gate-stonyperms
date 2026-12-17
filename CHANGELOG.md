@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `gate-stonyperms`. The format follows
+All notable changes to `stonyperms-gate`. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version is the tag:
 `0.4.0` on `v0.4.0`, `0.4.0-dev.N+g<sha>` after it. The three StonyPerms repositories are
 released together, so a version here names the same release in
@@ -63,4 +63,4 @@ some of it had already shipped as `v0.3.0` before the rewrite.
 - Headers fit the standard 320px Minecraft chat width without wrapping.
 - Suggestion replacement computes the exact word range, so earlier arguments survive.
 - The idempotency request digest covers canonicalised query parameters.
-- `/spb applyedits` is hidden for short codes only gate-stonyperms has.
+- `/spb applyedits` is hidden for short codes only stonyperms-gate has.

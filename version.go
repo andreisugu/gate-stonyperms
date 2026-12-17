@@ -8,7 +8,7 @@ import (
 // modulePath is this library's own module path: the string a consumer puts in go.mod, and the
 // key the Go toolchain records in a binary's build info. It is how a running build finds out
 // which version of the plugin it was compiled from.
-const modulePath = "github.com/andreisugu/gate-stonyperms"
+const modulePath = "github.com/andreisugu/stonyperms-gate"
 
 // develVersion is what the Go toolchain reports for a module no tag names: a working copy, a
 // test binary, a build from a filesystem path. It is reported as it is. A made-up number here
@@ -18,7 +18,7 @@ const develVersion = "(devel)"
 // versionOverride is the only way to name a build from outside this module, and it is set at
 // link time rather than edited:
 //
-//	go build -ldflags '-X github.com/andreisugu/gate-stonyperms.versionOverride=0.4.0-dev.3+gabc1234'
+//	go build -ldflags '-X github.com/andreisugu/stonyperms-gate.versionOverride=0.4.0-dev.3+gabc1234'
 //
 // It exists for demonstrative builds and for a fork that wants its own name in the UI.
 // Ordinary builds leave it empty and report their build info. See docs/versioning.md.

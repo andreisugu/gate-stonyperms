@@ -8,8 +8,8 @@ import (
 	"github.com/google/uuid"
 	"go.minekube.com/gate/pkg/command"
 
-	"github.com/andreisugu/gate-stonyperms/manager"
-	"github.com/andreisugu/gate-stonyperms/model"
+	"github.com/andreisugu/stonyperms-gate/manager"
+	"github.com/andreisugu/stonyperms-gate/model"
 )
 
 // HandleUserDispatch routes /sp user <user> <subcommand> calls.

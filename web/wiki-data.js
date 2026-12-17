@@ -26,9 +26,9 @@ window.STONYPERMS_WIKI = [
     title: "Installation",
     html: `
       <h1>Installation</h1>
-      <p>Run <code>gate-stonyperms</code> inside your custom Minekube Gate proxy binary and optionally install <code>stonyperms-java</code> on your Paper or Fabric backend servers.</p>
+      <p>Run <code>stonyperms-gate</code> inside your custom Minekube Gate proxy binary and optionally install <code>stonyperms-java</code> on your Paper or Fabric backend servers.</p>
       <h2>1. Minekube Gate</h2>
-      <pre><code>go get github.com/andreisugu/gate-stonyperms@latest</code></pre>
+      <pre><code>go get github.com/andreisugu/stonyperms-gate@latest</code></pre>
       <p>Register <code>stonyperms.Plugin</code> in your Gate proxy <code>Plugins</code> slice and start Gate once to generate <code>config/stonyperms.toml</code>.</p>
       <h2>2. Backend Servers (StonyPerms Java)</h2>
       <p>Drop the Paper/Folia shaded JAR into <code>plugins/</code> or the Fabric mod JAR into <code>mods/</code>, then point <code>config.yml</code> at your Gate HTTP endpoint (e.g. <code>http://127.0.0.1:8737</code>) with matching read/write bearer tokens.</p>

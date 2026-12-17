@@ -1,6 +1,6 @@
 # Contributing
 
-`gate-stonyperms` is the Go plugin for [Minekube Gate](https://github.com/minekube/gate) and the
+`stonyperms-gate` is the Go plugin for [Minekube Gate](https://github.com/minekube/gate) and the
 reference implementation of the StonyPerms data model. The other two members of the family are
 [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin) and
 [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java); `spec/` here is the

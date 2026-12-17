@@ -1,4 +1,4 @@
-module github.com/andreisugu/gate-stonyperms
+module github.com/andreisugu/stonyperms-gate
 
 go 1.26.9
 

@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/andreisugu/gate-stonyperms/model"
+	"github.com/andreisugu/stonyperms-gate/model"
 )
 
 // EditorChangeNotice is delivered after an editor/applyedits mutation so the

@@ -17,8 +17,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/andreisugu/gate-stonyperms/engine"
-	"github.com/andreisugu/gate-stonyperms/model"
+	"github.com/andreisugu/stonyperms-gate/engine"
+	"github.com/andreisugu/stonyperms-gate/model"
 )
 
 const (

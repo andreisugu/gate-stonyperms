@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   # This release publishes no asset, and that is the design rather than an unfinished step:
-  # gate-stonyperms is a Go plugin library that gate-plugin-builder compiles into a custom
+  # stonyperms-gate is a Go plugin library that gate-plugin-builder compiles into a custom
   # Gate binary, so there is nothing to attach. See docs/versioning.md and the notes this job
   # writes; do not "fix" it by attaching an archive.
   release:
@@ -134,7 +134,7 @@ jobs:
             printf '### Installing\n\n'
             printf "List the plugin in \`plugins.txt\` or \`GATE_PLUGINS\` and let the builder compile it in:\n\n"
             printf "\`\`\`text\n"
-            printf 'github.com/andreisugu/gate-stonyperms@%s\n' "$TAG"
+            printf 'github.com/andreisugu/stonyperms-gate@%s\n' "$TAG"
             printf "\`\`\`\n\n"
             printf 'In Go, pin the module and register the plugin:\n\n'
             printf "\`\`\`go\n"
@@ -142,7 +142,7 @@ jobs:
             printf "\`\`\`\n\n"
             printf '### What the release carries\n\n'
             printf 'No assets, and no digest table, because there are no bytes to identify. The release\n'
-            printf "is the tag: \`go get github.com/andreisugu/gate-stonyperms@%s\` resolves to the\n" "$TAG"
+            printf "is the tag: \`go get github.com/andreisugu/stonyperms-gate@%s\` resolves to the\n" "$TAG"
             printf 'commit above, and every build in the family derives its version from the tag it\n'
             printf 'sits on, so one tag names one number in all three repositories. There is no nightly\n'
             printf 'channel for the same reason - see docs/versioning.md.\n'
