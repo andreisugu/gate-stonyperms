@@ -325,6 +325,23 @@ if mgr := stonyperms.GetManager(); mgr != nil {
 
 ---
 
+## 🔖 Versioning
+
+Gate, Pumpkin and Java release as one family: one release names the same version in all
+three repositories. [`VERSION`](VERSION) at the repository root is the source of truth, and
+`Version` in [`version.go`](version.go) mirrors it — `version_test.go` fails when the two
+disagree. `scripts/check-version.sh` compares the file against
+[`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin) and
+[`stonyperms-java`](https://github.com/andreisugu/stonyperms-java): no argument reads GitHub
+`main` (what CI runs), `--local` reads the checkouts next to this one.
+
+The shared spec schema (`spec/SPEC.md`, `schemaVersion = 1`) and the config schema
+(`CurrentConfigVersion = 4`) are data-contract versions, not the product version, and are
+never compared with it. Bumping means editing all three `VERSION` files in one change set —
+see [`docs/versioning.md`](docs/versioning.md).
+
+---
+
 ## 🌐 Minekube Gate Extensions Suite
 
 | Project | Role | Stack |

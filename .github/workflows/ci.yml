@@ -32,3 +32,12 @@ jobs:
       - uses: golangci/golangci-lint-action@v9
         with:
           version: v2.15.0
+
+  # Gate, Pumpkin and Java release one version number. The script fetches the other two
+  # VERSION files over HTTPS instead of checking those repositories out, so this job needs
+  # no sibling checkout, no toolchain, and finishes in seconds. See docs/versioning.md.
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/check-version.sh
