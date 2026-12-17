@@ -2708,6 +2708,11 @@
     document.getElementById('nav-brand').onclick = e => { e.preventDefault(); navigate('/'); };
     document.getElementById('btn-global-search').onclick = openSearchModal;
     document.getElementById('nav-download').onclick = openDownloadModal;
+    const footerDownload = document.getElementById('footer-download');
+    if (footerDownload) footerDownload.onclick = (event) => {
+      event.preventDefault();
+      openDownloadModal();
+    };
     const dd = document.getElementById('tools-dropdown');
     document.getElementById('btn-tools-menu').onclick = ev => { ev.stopPropagation(); dd.classList.toggle('open'); };
     window.addEventListener('click', () => dd.classList.remove('open'));

@@ -34,6 +34,13 @@ window.STONYPERMS_WIKI = [
       <p>Drop the Paper/Folia shaded JAR into <code>plugins/</code> or the Fabric mod JAR into <code>mods/</code>, then point <code>config.yml</code> at your Gate HTTP endpoint (e.g. <code>http://127.0.0.1:8737</code>) with matching read/write bearer tokens.</p>
       <h2>3. PumpkinMC Backends (StonyPerms Pumpkin)</h2>
       <p>Drop the <code>.wasm</code> component into Pumpkin's <code>plugins/</code> folder and pre-approve <code>http.outbound</code>, <code>fs.read.data</code>, and <code>fs.write.data</code>. Bridge mode caches Gate snapshots; standalone mode reads the canonical JSON store. See the <a href="#/wiki/stonyperms-pumpkin">StonyPerms Pumpkin</a> page for configuration and commands.</p>
+      <h2>Downloads</h2>
+      <ul>
+        <li><a href="https://github.com/andreisugu/stonyperms-gate/releases/latest" target="_blank" rel="noopener noreferrer">StonyPerms Gate release</a> (compiled into your Gate binary)</li>
+        <li><a href="https://github.com/andreisugu/stonyperms-java/releases/latest" target="_blank" rel="noopener noreferrer">StonyPerms Java release</a> (Paper, Fabric, core jars)</li>
+        <li><a href="https://github.com/andreisugu/stonyperms-pumpkin/releases/latest" target="_blank" rel="noopener noreferrer">StonyPerms Pumpkin release</a> (<code>.wasm</code> component)</li>
+        <li><a href="https://github.com/andreisugu/gate-plugin-builder" target="_blank" rel="noopener noreferrer">gate-plugin-builder</a> (bundles the Gate module and plugins)</li>
+      </ul>
     `
   },
   {
@@ -280,6 +287,7 @@ window.STONYPERMS_WIKI = [
     title: "StonyPerms Java",
     html: `
       <h1>StonyPerms Java (Paper &amp; Fabric)</h1>
+      <p><img src="./assets/gem-java.svg" alt="StonyPerms Java gem" width="96" height="96" loading="lazy" decoding="async"></p>
       <p>Installs directly onto Paper/Folia and Fabric backends to hook native permission lookups, Vault prefixes/suffixes, PlaceholderAPI placeholders (<code>%stonyperms_*%</code>), and forward <code>/stonyperms</code> commands (including <code>search</code>, <code>bulkupdate</code>, <code>sync</code>, <code>editor</code>, <code>applyedits</code>, and <code>tree</code>) directly to Gate's authoritative HTTP API.</p>
     `
   },
@@ -289,6 +297,7 @@ window.STONYPERMS_WIKI = [
     title: "StonyPerms Pumpkin",
     html: `
       <h1>StonyPerms Pumpkin (PumpkinMC)</h1>
+      <p><img src="./assets/gem-pumpkin.svg" alt="StonyPerms Pumpkin gem" width="96" height="96" loading="lazy" decoding="async"></p>
       <p><code>stonyperms-pumpkin</code> is a WASI 0.3 WebAssembly component for PumpkinMC. In bridge mode it caches Gate's evaluated snapshots and answers Pumpkin's <code>PlayerPermissionCheckEvent</code>; unmanaged nodes keep Pumpkin's own defaults. Standalone mode evaluates the canonical JSON store locally.</p>
       <h2>Install</h2>
       <pre><code>rustup target add wasm32-wasip3
