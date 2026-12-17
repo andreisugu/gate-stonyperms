@@ -46,3 +46,59 @@ Both modes print all three versions and name every repository that disagrees; th
 job in `.github/workflows/ci.yml` runs remote mode, needs no sibling checkout and no Go
 toolchain, and fails the build while the three are apart. Cut the release tag (`v0.4.0`)
 only once the three agree on `main`.
+
+## Releases
+
+A versioned release is cut by pushing the tag the three repositories agreed on:
+
+```bash
+git tag -a v0.4.0 -m 'StonyPerms v0.4.0'
+git push origin v0.4.0
+```
+
+[`release.yml`](../.github/workflows/release.yml) runs on that tag, or by dispatch against an
+existing one. It re-verifies `spec/SHA256SUMS`, runs `go vet ./...` and `go test -race -count=1
+./...`, and publishes one GitHub Release titled `StonyPerms Gate v0.4.0` with the tag as its only
+attachment. Re-running it on the same tag replaces the notes instead of failing on the release the
+previous run published.
+
+Every StonyPerms release body has the same shape in all three repositories: the commit and its
+subject, the build time in UTC, a link to the workflow run that built it, and the assets with their
+SHA-256 digests. Gate's field table carries `Assets | none: the plugin is compiled into Gate` in
+the row where the other two list jars or wasm components.
+
+| Repository | Versioned tag | Versioned title | Nightly tag | Assets |
+| :--- | :--- | :--- | :--- | :--- |
+| `gate-stonyperms` | `v0.4.0` | `StonyPerms Gate v0.4.0` | none | none |
+| `stonyperms-java` | `v0.4.0` | `StonyPerms Java v0.4.0` | `nightly` | one jar per Gradle module, plus `SHA256SUMS` |
+| `stonyperms-pumpkin` | `v0.4.0` | `StonyPerms Pumpkin v0.4.0` | `nightly` | the wasm component, plus `SHA256SUMS` |
+
+### There is no asset, and the release is complete anyway
+
+`gate-stonyperms` is a plugin **library** for Minekube Gate, not a server and not a jar. It reaches
+a server by being compiled in: `gate-plugin-builder` reads `plugins.txt`/`GATE_PLUGINS`, fetches
+this module at the tag or commit named there, and links it into a custom Gate binary. The module
+path and the tag are the distribution.
+
+So this release has nothing to attach, and nothing is missing from it. If the missing file ever
+looks like an unfinished step and someone attaches a zip, a jar or a compiled binary, that file is
+a second copy of source no build reads, and it goes stale the moment the module moves. The release
+notes say this themselves, in `### Why there is no download`; the field table says it too. Both
+are there to stop the "fix".
+
+### Why there is no nightly
+
+Java and Pumpkin publish a rolling `nightly` prerelease rebuilt from every green `main` build,
+because each of them produces a file that people install. Gate does not, because it produces no
+file:
+
+- GitHub already serves the source of any commit as an archive, so a nightly release would carry a
+  copy of what `https://github.com/andreisugu/gate-stonyperms/archive/<sha>.tar.gz` already is.
+- A plugin is installed by naming the module in `plugins.txt`/`GATE_PLUGINS`, where a version or a
+  commit is pinned. A moving `nightly` tag gives that line nothing to pin.
+- A `nightly` tag is not a version Go resolves: the toolchain reads `vMAJOR.MINOR.PATCH` tags, so a
+  nightly tag could only be consumed through an explicit commit pin, which needs no release.
+
+A nightly here would be a second name for the tip of `main`, with no artefact and no version to
+name. The versioned `v*` release is the channel, and skipping main's tip is the honest choice
+rather than a gap to be filled later.

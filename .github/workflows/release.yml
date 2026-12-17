@@ -1,0 +1,178 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to rebuild (for example v0.4.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  # This release publishes no asset, and that is the design rather than an unfinished step:
+  # gate-stonyperms is a Go plugin library that gate-plugin-builder compiles into a custom
+  # Gate binary, so there is nothing to attach. See docs/versioning.md and the notes this job
+  # writes; do not "fix" it by attaching an archive.
+  release:
+    name: Publish release notes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Resolve release version
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$TAG"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid release tag '$tag'; expected vMAJOR.MINOR.PATCH"
+            exit 1
+          fi
+          git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null
+          version="${tag#v}"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
+      # The tag names the release; VERSION names what every build here carries. The lockstep
+      # `version` job in ci.yml is what holds the three repositories together, so a tagged
+      # build that disagrees with the file is reported rather than silently renamed.
+      - name: Check tag against VERSION
+        shell: bash
+        run: |
+          set -euo pipefail
+          file_version=$(tr -d '[:space:]' < VERSION)
+          if [[ "$file_version" != "$VERSION" ]]; then
+            echo "::warning::tag $TAG does not match the VERSION file's '$file_version'"
+          fi
+
+      - name: Verify spec checksums
+        run: (cd spec && sha256sum -c SHA256SUMS)
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test -race -count=1 ./...
+
+      # The body is the release notes template, so it says in the notes themselves that the
+      # absent asset is deliberate. Everything below `### Why there is no download` is that
+      # explanation; the table above it carries the same fields the other two repositories
+      # publish.
+      - name: Write release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          short_sha="${GITHUB_SHA:0:7}"
+          built_at=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          # Only push events carry head_commit, and a tag push carries one without a message,
+          # so the payload is tried first and the API answers for everything else. The subject
+          # is read as JSON rather than interpolated into this script, so a commit message
+          # containing backticks or $( ) cannot execute; a pipe would end a table cell early,
+          # so pipes are escaped.
+          subject=
+          if [[ -n "${GITHUB_EVENT_PATH:-}" && -f "$GITHUB_EVENT_PATH" ]]; then
+            subject=$(jq -r '(.head_commit.message // "") | split("\n")[0] // ""' "$GITHUB_EVENT_PATH")
+          fi
+          if [[ -z "$subject" ]]; then
+            subject=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '(.commit.message // "") | split("\n")[0] // ""')
+          fi
+          [[ -n "$subject" ]] || subject='(no commit subject available)'
+          subject=${subject//|/\\|}
+
+          {
+            printf "\`StonyPerms Gate %s\` is the plugin as source: it is compiled into a custom\n" "$TAG"
+            printf 'Gate binary, so this release has no file to download. That is the whole design.\n\n'
+            printf '| Field | Value |\n'
+            printf '| :--- | :--- |\n'
+            printf "| Commit | \`%s\` |\n" "$short_sha"
+            printf '| Subject | %s |\n' "$subject"
+            printf '| Built | %s |\n' "$built_at"
+            printf '| Workflow run | [%s](%s) |\n' "$GITHUB_RUN_ID" "$run_url"
+            printf "| Trigger | \`%s\` |\n" "$GITHUB_EVENT_NAME"
+            printf '| Assets | none: the plugin is compiled into Gate |\n'
+            printf '\n'
+            printf '### Why there is no download\n\n'
+            printf 'StonyPerms Gate is a Go plugin library for [Minekube Gate](https://github.com/minekube/gate),\n'
+            printf "not a server or a jar. \`gate-plugin-builder\` fetches this module at the tag this\n"
+            printf 'release names and links it into the binary you run, so there is no artefact for a\n'
+            printf 'release to carry. An attached archive would be a second copy of source that no build\n'
+            printf 'reads, and it would go stale the moment the module moved.\n\n'
+            printf '### Installing\n\n'
+            printf "List the plugin in \`plugins.txt\` or \`GATE_PLUGINS\` and let the builder compile it in:\n\n"
+            printf "\`\`\`text\n"
+            printf 'github.com/andreisugu/gate-stonyperms@%s\n' "$TAG"
+            printf "\`\`\`\n\n"
+            printf 'In Go, pin the module and register the plugin:\n\n'
+            printf "\`\`\`go\n"
+            printf 'proxy.Plugins = append(proxy.Plugins, stonyperms.Plugin)\n'
+            printf "\`\`\`\n\n"
+            printf '### What the release carries\n\n'
+            printf 'No assets, and no digest table, because there are no bytes to identify. The release\n'
+            printf "is the tag: \`go get github.com/andreisugu/gate-stonyperms@%s\` resolves to the\n" "$TAG"
+            printf "commit above, and the \`version\` job in CI keeps that number equal in all three\n"
+            printf 'repositories. There is no nightly channel for the same reason - see\n'
+            printf 'docs/versioning.md.\n'
+          } > body.md
+          cat body.md
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          title="StonyPerms Gate $TAG"
+
+          # A failing `gh release view` is not the same answer as an absent release: reading an
+          # expired token or a network error as "nothing published yet" turned an unrelated
+          # failure into a confusing error from `create`.
+          release_exists=true
+          if ! view_error=$(gh release view "$TAG" 2>&1 >/dev/null); then
+            case "$view_error" in
+              *"release not found"* | *"Not Found"*) release_exists=false ;;
+              *)
+                echo "::error::gh release view $TAG failed: $view_error"
+                exit 1
+                ;;
+            esac
+          fi
+
+          # No assets on either path: this repository has none to publish. `gh release create`
+          # with no file argument creates the release the tag already carries.
+          if [[ "$release_exists" == true ]]; then
+            gh release edit "$TAG" --title "$title" --notes-file body.md
+          else
+            gh release create "$TAG" --title "$title" --notes-file body.md
+          fi
+
+          gh release view "$TAG" --json tagName,isPrerelease,targetCommitish,url,assets \
+            --jq '"\(.tagName) prerelease=\(.isPrerelease) target=\(.targetCommitish) url=\(.url) assets=\([.assets[].name] | sort | join(\",\"))"'

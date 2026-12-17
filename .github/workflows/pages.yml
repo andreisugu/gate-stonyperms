@@ -28,7 +28,7 @@ jobs:
       - name: Stage static StonyPermsWeb site
         run: |
           mkdir -p _site
-          cp -r web/. _site/
+          cp -R web/. _site/
           rm -f _site/embed.go
           touch _site/.nojekyll
           for route in editor verbose tree wiki 404; do
