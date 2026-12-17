@@ -140,10 +140,10 @@ type DatabaseConfig struct {
 	ConnectTimeoutSeconds  int    `toml:"connect_timeout_seconds"`
 }
 
-// Config represents the top-level StonyPerms configuration.
 // CurrentConfigVersion is bumped whenever new keys/sections need migration.
 const CurrentConfigVersion = 4
 
+// Config represents the top-level StonyPerms configuration.
 type Config struct {
 	ConfigVersion           int            `toml:"config_version"`
 	MigratedFrom            int            `toml:"-"`

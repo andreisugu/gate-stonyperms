@@ -143,20 +143,20 @@ func newGeneration() string {
 // New creates and loads a new StonyPerms Manager.
 func New(store storage.StorageProvider) (*Manager, error) {
 	m := &Manager{
-		storage:      store,
-		engine:       engine.New(),
-		users:        make(map[uuid.UUID]*model.User),
-		nameToUUID:   make(map[string]uuid.UUID),
-		groups:       make(map[string]*model.Group),
-		tracks:       make(map[string]*model.Track),
-		logs:         make([]model.LogEntry, 0),
-		subscribers:  make(map[uint64]*eventSubscriber),
+		storage:        store,
+		engine:         engine.New(),
+		users:          make(map[uuid.UUID]*model.User),
+		nameToUUID:     make(map[string]uuid.UUID),
+		groups:         make(map[string]*model.Group),
+		tracks:         make(map[string]*model.Track),
+		logs:           make([]model.LogEntry, 0),
+		subscribers:    make(map[uint64]*eventSubscriber),
 		logNotifyMuted: make(map[string]bool),
-		stopChan:     make(chan struct{}),
-		generation:   newGeneration(),
-		exportDir:    deriveExportDir(store),
-		importDir:    deriveImportDir(store),
-		defaultGroup: "default",
+		stopChan:       make(chan struct{}),
+		generation:     newGeneration(),
+		exportDir:      deriveExportDir(store),
+		importDir:      deriveImportDir(store),
+		defaultGroup:   "default",
 	}
 	m.revision.Store(1)
 

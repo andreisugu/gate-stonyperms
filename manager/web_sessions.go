@@ -160,12 +160,12 @@ type EditorSavePayload struct {
 
 // EditorApplySummary reports what an editor save changed cleanly.
 type EditorApplySummary struct {
-	Applied       bool   `json:"applied"`
-	Revision      uint64 `json:"revision"`
-	GroupsUpdated int    `json:"groupsUpdated"`
-	GroupsDeleted int    `json:"groupsDeleted"`
-	TracksUpdated int    `json:"tracksUpdated"`
-	TracksDeleted int    `json:"tracksDeleted"`
+	Applied       bool     `json:"applied"`
+	Revision      uint64   `json:"revision"`
+	GroupsUpdated int      `json:"groupsUpdated"`
+	GroupsDeleted int      `json:"groupsDeleted"`
+	TracksUpdated int      `json:"tracksUpdated"`
+	TracksDeleted int      `json:"tracksDeleted"`
 	UsersUpdated  int      `json:"usersUpdated"`
 	UsersDeleted  int      `json:"usersDeleted"`
 	Diff          []string `json:"diff,omitempty"`
