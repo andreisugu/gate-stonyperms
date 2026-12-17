@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/go-logr/logr"
@@ -17,6 +18,8 @@ import (
 const (
 	testReadTok  = "read-token-0123456789abcdef"
 	testWriteTok = "write-token-0123456789abcdef"
+	// testPluginVersion stands in for the build version Gate injects into the page.
+	testPluginVersion = "0.4.0-test"
 )
 
 func newWebAPITestServer(t *testing.T) (*Server, *manager.Manager) {
@@ -43,6 +46,7 @@ func newWebAPITestServer(t *testing.T) (*Server, *manager.Manager) {
 		WriteTokens:          []string{testWriteTok},
 		RateLimitPerSec:      -1,
 		WriteRateLimitPerSec: -1,
+		PluginVersion:        testPluginVersion,
 		Logger:               logr.Discard(),
 	})
 	if err != nil {
@@ -69,6 +73,9 @@ func TestEmbeddedWebRoutesAndMIME(t *testing.T) {
 		{"/demo-data.js", "application/javascript"},
 		{"/wiki-data.js", "application/javascript"},
 		{"/favicon.svg", "image/svg+xml"},
+		{"/assets/gem-gate.svg", "image/svg+xml"},
+		{"/assets/gem-java.svg", "image/svg+xml"},
+		{"/assets/gem-pumpkin.svg", "image/svg+xml"},
 	}
 
 	for _, tc := range cases {
@@ -85,6 +92,41 @@ func TestEmbeddedWebRoutesAndMIME(t *testing.T) {
 		if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "" {
 			t.Fatalf("GET %s should not emit CORS wildcard, got %q", tc.path, got)
 		}
+	}
+}
+
+func TestEmbeddedPageReportsTheServingVersion(t *testing.T) {
+	srv, _ := newWebAPITestServer(t)
+	req := httptest.NewRequest(http.MethodGet, "/", nil)
+	rec := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(rec, req)
+
+	want := `window.STONYPERMS_VERSION="` + testPluginVersion + `"`
+	if !bytes.Contains(rec.Body.Bytes(), []byte(want)) {
+		t.Fatalf("served page does not state the version Gate is running; want it to contain %s", want)
+	}
+}
+
+func TestInjectWebVersion(t *testing.T) {
+	page := []byte("<html><body>hi</body></html>")
+
+	if got := injectWebVersion(page, "   "); !bytes.Equal(got, page) {
+		t.Fatalf("an empty version must leave the page untouched, got %q", got)
+	}
+
+	page = []byte("<html><head></head><body><script src=\"./app.js\"></script></body></html>")
+	got := string(injectWebVersion(page, "0.4.0"))
+	want := `<script>window.STONYPERMS_VERSION="0.4.0";</script>`
+	if !strings.Contains(got, want) {
+		t.Fatalf("injected page = %q, want it to contain %q", got, want)
+	}
+	if strings.Index(got, want) > strings.Index(got, `<script src="./app.js"></script>`) {
+		t.Fatalf("version script must run before app.js: %q", got)
+	}
+
+	// A quote in the value must not be able to break out of the string literal.
+	if quoted := string(injectWebVersion(page, `1"2`)); !strings.Contains(quoted, `STONYPERMS_VERSION="1\"2"`) {
+		t.Fatalf("version was not quoted for the JavaScript string: %q", quoted)
 	}
 }
 

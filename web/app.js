@@ -704,9 +704,9 @@
       <div class="home-wrap">
         <section class="hero">
           <div class="hero-copy">
-            <div class="hero-kicker">Minekube Gate · Paper · Fabric</div>
+            <div class="hero-kicker">Minekube Gate · Paper · Fabric · PumpkinMC</div>
             <h1>StonyPerms &amp; StonyPermsWeb</h1>
-            <p>Authoritative permissions engine for Gate proxies and backend Minecraft servers via <strong>StonyPerms Java</strong>. Manage groups, inheritance trees, promotion tracks, contextual nodes, and verbose traces right from your browser.</p>
+            <p>Authoritative permissions engine for Gate proxies and backend Minecraft servers via <strong>StonyPerms Java</strong> and <strong>StonyPerms Pumpkin</strong>. Manage groups, inheritance trees, promotion tracks, contextual nodes, and verbose traces right from your browser.</p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary" id="home-open-demo">View Interactive Demo</button>
               <a href="#/editor" class="btn btn-secondary" data-route="/editor">Web Editor</a>
@@ -715,7 +715,7 @@
               <a href="#/wiki" class="btn btn-secondary" data-route="/wiki">Documentation</a>
             </div>
           </div>
-          <div class="hero-logo-box"><img src="./favicon.svg" alt="StonyPerms Logo"></div>
+          <div class="hero-logo-box"><img src="./assets/gem-gate.svg" alt="StonyPerms Gate gem" width="1024" height="1024" decoding="async"></div>
         </section>
 
         <section class="feature-grid">
@@ -738,6 +738,11 @@
             <h3>StonyPerms Java R/W</h3>
             <p>Sync resolved snapshots, SSE live updates, Vault prefix/suffix chat metadata, and <code>/stonyperms editor</code> across Paper &amp; Fabric.</p>
             <code>/stonyperms user &lt;player&gt; editor</code>
+          </div>
+          <div class="feature-card">
+            <h3>StonyPerms Pumpkin</h3>
+            <p>Answer PumpkinMC permission checks from Gate over HTTP, or run standalone from the canonical JSON store. Commands, contexts, and operator break-glass included.</p>
+            <code>/spb status &amp;&amp; /spb check &lt;player&gt; &lt;node&gt;</code>
           </div>
           <div class="feature-card">
             <h3>Track Progressions</h3>
@@ -1551,19 +1556,65 @@
     input.focus();
   }
 
+  // The suite, as the download panel presents it. Links point at the moving
+  // "latest" ref and the nightly tag, so no release number is baked in here.
+  const SUITE_DOWNLOADS = [
+    {
+      name: 'StonyPerms Gate',
+      gem: './assets/gem-gate.svg',
+      platform: 'Minekube Gate proxy',
+      what: 'The permission engine, storage, HTTP API &amp; SSE, and the web UI you are reading.',
+      asset: 'no file: it compiles into your Gate binary',
+      release: 'https://github.com/andreisugu/stonyperms-gate/releases/latest',
+      extra: ['Module docs', 'https://pkg.go.dev/github.com/andreisugu/stonyperms-gate']
+    },
+    {
+      name: 'StonyPerms Java',
+      gem: './assets/gem-java.svg',
+      platform: 'Paper &amp; Fabric, Minecraft 26.4',
+      what: 'Bridge or standalone adapter with <code>/stonyperms</code> commands, Vault and PlaceholderAPI.',
+      asset: '<code>stonyperms-java-{paper,fabric,core}.jar</code>',
+      release: 'https://github.com/andreisugu/stonyperms-java/releases/latest',
+      extra: ['Nightly', 'https://github.com/andreisugu/stonyperms-java/releases/tag/nightly']
+    },
+    {
+      name: 'StonyPerms Pumpkin',
+      gem: './assets/gem-pumpkin.svg',
+      platform: 'PumpkinMC, WASM component',
+      what: 'Answers Pumpkin permission checks from Gate, or from a local JSON or SQLite store.',
+      asset: '<code>stonyperms-pumpkin-&lt;version&gt;.wasm</code>',
+      release: 'https://github.com/andreisugu/stonyperms-pumpkin/releases/latest',
+      extra: ['Nightly', 'https://github.com/andreisugu/stonyperms-pumpkin/releases/tag/nightly']
+    }
+  ];
+
+  function renderSuiteDownloadCards() {
+    return SUITE_DOWNLOADS.map(item => {
+      const extra = item.extra
+        ? `<a href="${item.extra[1]}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${item.extra[0]}</a>`
+        : '';
+      return `
+        <div class="feature-card dl-card">
+          <img class="dl-gem" src="${item.gem}" alt="${esc(item.name)} gem" width="1024" height="1024" loading="lazy" decoding="async">
+          <div class="dl-head">
+            <h3>${item.name}</h3>
+            <span class="dl-platform">${item.platform}</span>
+          </div>
+          <p>${item.what}</p>
+          <p class="dl-asset">${item.asset}</p>
+          <div class="dl-links">
+            <a href="${item.release}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download</a>
+            ${extra}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
   function openDownloadModal() {
-    openModal('Download StonyPerms Suite', `
-      <p style="margin:0;color:var(--text-muted)">Deploy the Minekube Gate proxy module and backend bridge plugins:</p>
-      <div class="feature-card" style="padding:14px">
-        <h3>stonyperms-gate (Minekube Gate Proxy + StonyPermsWeb)</h3>
-        <p>Core permission engine, JSON storage, HTTP API, CLI commands &amp; embedded web UI.</p>
-        <a href="https://github.com/andreisugu/stonyperms-gate/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Gate Releases</a>
-      </div>
-      <div class="feature-card" style="padding:14px">
-        <h3>stonyperms-java (Paper / Folia / Fabric)</h3>
-        <p>Cross-server permission &amp; Vault metadata bridge with <code>/stonyperms</code> commands.</p>
-        <a href="https://github.com/andreisugu/stonyperms-java/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Java Releases</a>
-      </div>
+    openModal('Download StonyPerms', `
+      <p style="margin:0;color:var(--text-muted)">Three repositories, one permission system. Every release is tagged with the same version across all of them.</p>
+      <div class="dl-grid">${renderSuiteDownloadCards()}</div>
+      <p class="dl-asset" style="margin:0">Building a custom Gate binary? <a href="https://github.com/andreisugu/gate-plugin-builder" target="_blank" rel="noopener noreferrer">gate-plugin-builder</a> resolves and compiles these plugins for you. Install steps live in the <a href="#/wiki/install">wiki</a>.</p>
     `);
   }
 
@@ -2644,6 +2695,11 @@
   }
 
   async function init() {
+    // Gate injects the version it is running; the static Pages copy keeps its literal.
+    if (window.STONYPERMS_VERSION) {
+      const badge = document.getElementById('web-version');
+      if (badge) badge.textContent = `v${String(window.STONYPERMS_VERSION).replace(/^v/i, '')}`;
+    }
     const loc = parseRouteFromLocation();
     STATE.route = loc.route;
     STATE.wikiSlug = loc.subSlug || 'home';

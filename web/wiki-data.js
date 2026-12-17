@@ -26,12 +26,14 @@ window.STONYPERMS_WIKI = [
     title: "Installation",
     html: `
       <h1>Installation</h1>
-      <p>Run <code>stonyperms-gate</code> inside your custom Minekube Gate proxy binary and optionally install <code>stonyperms-java</code> on your Paper or Fabric backend servers.</p>
+      <p>Run <code>stonyperms-gate</code> inside your custom Minekube Gate proxy binary, then optionally install <code>stonyperms-java</code> on Paper or Fabric backends and <code>stonyperms-pumpkin</code> on PumpkinMC servers.</p>
       <h2>1. Minekube Gate</h2>
       <pre><code>go get github.com/andreisugu/stonyperms-gate@latest</code></pre>
       <p>Register <code>stonyperms.Plugin</code> in your Gate proxy <code>Plugins</code> slice and start Gate once to generate <code>config/stonyperms.toml</code>.</p>
-      <h2>2. Backend Servers (StonyPerms Java)</h2>
+      <h2>2. Paper / Fabric Backends (StonyPerms Java)</h2>
       <p>Drop the Paper/Folia shaded JAR into <code>plugins/</code> or the Fabric mod JAR into <code>mods/</code>, then point <code>config.yml</code> at your Gate HTTP endpoint (e.g. <code>http://127.0.0.1:8737</code>) with matching read/write bearer tokens.</p>
+      <h2>3. PumpkinMC Backends (StonyPerms Pumpkin)</h2>
+      <p>Drop the <code>.wasm</code> component into Pumpkin's <code>plugins/</code> folder and pre-approve <code>http.outbound</code>, <code>fs.read.data</code>, and <code>fs.write.data</code>. Bridge mode caches Gate snapshots; standalone mode reads the canonical JSON store. See the <a href="#/wiki/stonyperms-pumpkin">StonyPerms Pumpkin</a> page for configuration and commands.</p>
     `
   },
   {
@@ -279,6 +281,31 @@ window.STONYPERMS_WIKI = [
     html: `
       <h1>StonyPerms Java (Paper &amp; Fabric)</h1>
       <p>Installs directly onto Paper/Folia and Fabric backends to hook native permission lookups, Vault prefixes/suffixes, PlaceholderAPI placeholders (<code>%stonyperms_*%</code>), and forward <code>/stonyperms</code> commands (including <code>search</code>, <code>bulkupdate</code>, <code>sync</code>, <code>editor</code>, <code>applyedits</code>, and <code>tree</code>) directly to Gate's authoritative HTTP API.</p>
+    `
+  },
+  {
+    category: "DEVELOPERS",
+    slug: "stonyperms-pumpkin",
+    title: "StonyPerms Pumpkin",
+    html: `
+      <h1>StonyPerms Pumpkin (PumpkinMC)</h1>
+      <p><code>stonyperms-pumpkin</code> is a WASI 0.3 WebAssembly component for PumpkinMC. In bridge mode it caches Gate's evaluated snapshots and answers Pumpkin's <code>PlayerPermissionCheckEvent</code>; unmanaged nodes keep Pumpkin's own defaults. Standalone mode evaluates the canonical JSON store locally.</p>
+      <h2>Install</h2>
+      <pre><code>rustup target add wasm32-wasip3
+cargo build -p stonyperms-pumpkin --release --target wasm32-wasip3
+cp target/wasm32-wasip3/release/stonyperms_pumpkin.wasm &lt;pumpkin&gt;/plugins/</code></pre>
+      <p>Pre-approve <code>http.outbound</code>, <code>fs.read.data</code>, and <code>fs.write.data</code> under <code>[plugins.overrides."stonyperms-pumpkin"]</code> in <code>pumpkin.toml</code>. The component writes <code>plugins/data/stonyperms-pumpkin/config.toml</code> on first load.</p>
+      <h2>Bridge mode</h2>
+      <pre><code>mode = "bridge"
+server_name = "pumpkin"
+
+[api]
+base_url = "http://127.0.0.1:8737"
+token_file = "/etc/stonyperms/read.token"
+write_enabled = false</code></pre>
+      <h2>Commands</h2>
+      <p><code>/spb status</code> shows connection and cache state; <code>/spb health</code> calls Gate's <code>/v1/health</code>; <code>/spb refresh [player]</code> re-fetches snapshots; <code>/spb check &lt;player&gt; &lt;node&gt;</code> runs an authoritative check; and the <code>user</code>, <code>group</code>, <code>track</code>, and <code>log</code> trees mirror the Java bridge. Writes fail closed unless <code>write_enabled = true</code> and a distinct write token is configured.</p>
+      <p>Operators pass the <code>stonyperms-pumpkin:admin</code> node as a break-glass fallback; the legacy <code>stonyperms.bridge.admin</code> node is also honoured from Gate snapshots.</p>
     `
   }
 ];

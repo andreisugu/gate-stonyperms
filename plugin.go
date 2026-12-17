@@ -68,6 +68,7 @@ func buildAPIOptions(cfg *Config, log logr.Logger) (api.Options, error) {
 		TLSKeyFile:           cfg.APITLSKey,
 		SnapshotTTL:          time.Duration(cfg.APISnapshotTTLSeconds) * time.Second,
 		DefaultGroup:         cfg.DefaultGroup,
+		PluginVersion:        Version(),
 		Logger:               log,
 	}, nil
 }

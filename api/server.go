@@ -91,7 +91,10 @@ type Options struct {
 	SnapshotTTL time.Duration
 	// DefaultGroup is used for users StonyPerms has not stored yet.
 	DefaultGroup string
-	Logger       logr.Logger
+	// PluginVersion is reported to the embedded web UI so the page states the
+	// version of the build that is serving it, instead of a copy that can rot.
+	PluginVersion string
+	Logger        logr.Logger
 }
 
 // Server is a scoped read/write StonyPerms HTTP API.

@@ -11,7 +11,7 @@ window.STONYPERMS_DEMO = {
       defaultGroup: "default",
       revision: 42,
       liveSave: false,
-      pluginVersion: "0.3.0"
+      pluginVersion: "0.4.0"
     },
     tracks: [
       { name: "donors", groups: ["vip", "vipplus"] },

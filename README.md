@@ -43,7 +43,7 @@
 - **Multi-Backend Storage (`json`, `sqlite`, `mariadb`/`mysql`, `postgresql`):** Crash-safe atomic flat-file JSON by default or pure-Go (`CGO_ENABLED=0`) SQL databases implementing the canonical schema v1 defined in [`spec/SPEC.md`](spec/SPEC.md) — interoperable with [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) standalone mode.
 - **v0.2 Scoped HTTP API & Live SSE Stream:** Opt-in cross-server synchronization (`GET /v1/events` SSE invalidation, `ETag` snapshots, batch queries, idempotent audited writes, and multi-token rotation) for Paper, Fabric, web stores, and stats pipelines.
 - **Built-In StonyPermsWeb Suite ([`stonyperms.192015145.xyz`](https://stonyperms.192015145.xyz/)):** Embedded (`//go:embed`) & GitHub-Pages-hosted Web Permissions Editor (`/sp editor`), Verbose Viewer (`/sp verbose record` + `paste`), Permission Tree Viewer (`/sp tree`), built-in Wiki, and `Ctrl+K` quick search with one-click **Live Save** and portable `sp1_` `/sp applyedits` codes.
-- **Cross-Language Conformance Spec (`spec/`):** Shared evaluation fixtures, mutation vectors, SQL schema v1, and SHA-256 manifest verified in CI alongside [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java).
+- **Cross-Language Conformance Spec (`spec/`):** Shared evaluation fixtures, mutation vectors, SQL schema v1, and SHA-256 manifest verified in CI alongside [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) and [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin).
 
 ---
 
@@ -57,7 +57,7 @@ github.com/andreisugu/stonyperms-gate
 
 ### In Go Code
 ```bash
-go get github.com/andreisugu/stonyperms-gate@v0.3.0
+go get github.com/andreisugu/stonyperms-gate@v0.4.0
 ```
 
 ```go
@@ -354,6 +354,7 @@ never compared with it.
 | :--- | :--- | :--- |
 | **[`stonyperms-gate`](https://github.com/andreisugu/stonyperms-gate)** *(this repo)* | Context-aware permissions, SQL/JSON storage, Web UI & v0.2 HTTP + SSE API | `Go 1.26` |
 | [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) | Paper & Fabric standalone/bridge permissions, SQL/JSON, `/stonyperms` & `/sp`, Vault & PAPI | `Java 25` |
+| [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin) | PumpkinMC WASM bridge/standalone permissions, JSON/SQL, `/spb` | `Rust` |
 | [`gate-bettertab`](https://github.com/andreisugu/gate-bettertab) | Animated RGB / MiniMessage TAB lists, 1.21.2+ sorting, `/nick` & StonyPerms roles | `Go 1.26` |
 | [`gate-discord4gate`](https://github.com/andreisugu/gate-discord4gate) | Bidirectional Discord <> Minecraft chat, slash commands & webhook avatars | `Go 1.26` |
 | [`gate-hybridforwarding`](https://github.com/andreisugu/gate-hybridforwarding) | Per-backend Velocity Modern, Legacy BungeeCord, BungeeGuard & None forwarding | `Go 1.26` |

@@ -1,11 +1,13 @@
 package api
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"io"
 	"net/http"
 	"path"
+	"strconv"
 	"strings"
 
 	"github.com/andreisugu/stonyperms-gate/manager"
@@ -52,6 +54,9 @@ func (s *Server) registerWebRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /tree", s.handleWebHTML)
 	mux.HandleFunc("GET /wiki", s.handleWebHTML)
 	mux.HandleFunc("GET /favicon.svg", s.serveWebAsset("favicon.svg", "image/svg+xml"))
+	mux.HandleFunc("GET /assets/gem-gate.svg", s.serveWebAsset("assets/gem-gate.svg", "image/svg+xml"))
+	mux.HandleFunc("GET /assets/gem-java.svg", s.serveWebAsset("assets/gem-java.svg", "image/svg+xml"))
+	mux.HandleFunc("GET /assets/gem-pumpkin.svg", s.serveWebAsset("assets/gem-pumpkin.svg", "image/svg+xml"))
 	mux.HandleFunc("GET /styles.css", s.serveWebAsset("styles.css", "text/css; charset=utf-8"))
 	mux.HandleFunc("GET /app.js", s.serveWebAsset("app.js", "application/javascript; charset=utf-8"))
 	mux.HandleFunc("GET /demo-data.js", s.serveWebAsset("demo-data.js", "application/javascript; charset=utf-8"))
@@ -76,7 +81,36 @@ func (s *Server) registerWebRoutes(mux *http.ServeMux) {
 }
 
 func (s *Server) handleWebHTML(w http.ResponseWriter, r *http.Request) {
-	s.writeEmbeddedAsset(w, "index.html", "text/html; charset=utf-8", "no-cache")
+	page, err := web.FS.ReadFile("index.html")
+	if err != nil {
+		writeError(w, http.StatusNotFound, "asset_not_found", "requested web asset does not exist")
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-cache")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(injectWebVersion(page, s.opts.PluginVersion))
+}
+
+// injectWebVersion tells the page which build is serving it. The copy on GitHub Pages has
+// no Gate to ask, so it keeps the literal in the file; here the real version wins.
+//
+// The tag must run before app.js reads the global during init, so it goes in front of that
+// script rather than at the end of the body.
+func injectWebVersion(page []byte, version string) []byte {
+	version = strings.TrimSpace(version)
+	if version == "" {
+		return page
+	}
+	tag := []byte("<script>window.STONYPERMS_VERSION=" + strconv.Quote(version) + ";</script>\n")
+	script := []byte(`<script src="./app.js"></script>`)
+	if bytes.Contains(page, script) {
+		return bytes.Replace(page, script, append(tag, script...), 1)
+	}
+	if bytes.Contains(page, []byte("</head>")) {
+		return bytes.Replace(page, []byte("</head>"), append(tag, []byte("</head>")...), 1)
+	}
+	return append(tag, page...)
 }
 
 func (s *Server) serveWebAsset(filename, contentType string) http.HandlerFunc {

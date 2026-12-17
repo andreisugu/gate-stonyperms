@@ -231,9 +231,8 @@ func (m *Manager) getWebState() *managerWebState {
 	}
 	st := &managerWebState{
 		config: WebConfig{
-			BaseURL:       DefaultPublicWebURL,
-			DefaultGroup:  "default",
-			PluginVersion: "0.3.0",
+			BaseURL:      DefaultPublicWebURL,
+			DefaultGroup: "default",
 		},
 		editorSessions:  make(map[string]*editorSessionEntry),
 		verboseSessions: make(map[string]*verboseSessionEntry),
