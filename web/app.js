@@ -792,7 +792,7 @@
     if (!STATE.editor) {
       return renderSessionPromptCard({
         title: 'Web Permissions Editor',
-        commands: ['/sp editor', '/sp user <user> editor', '/sp group <group> editor', '/sp track <track> editor', '/spb editor'],
+        commands: ['/sp editor', '/sp user <user> editor', '/sp group <group> editor', '/sp track <track> editor', '/stonyperms editor'],
         onDemoId: 'btn-editor-demo',
         extraButtonId: 'btn-open-import',
         extraButtonLabel: 'Import JSON / sp1_ Code'
@@ -1159,7 +1159,7 @@
     if (!STATE.verbose) {
       return renderSessionPromptCard({
         title: 'Verbose Viewer',
-        commands: ['/sp verbose record [filter]', '/sp verbose paste', '/spb verbose record [filter]'],
+        commands: ['/sp verbose record [filter]', '/sp verbose paste', '/stonyperms verbose record [filter]'],
         onDemoId: 'btn-verbose-demo'
       });
     }
@@ -1300,7 +1300,7 @@
     if (!STATE.tree) {
       return renderSessionPromptCard({
         title: 'Permission Tree Viewer',
-        commands: ['/sp tree', '/sp tree gate', '/spb tree'],
+        commands: ['/sp tree', '/sp tree gate', '/stonyperms tree'],
         onDemoId: 'btn-tree-demo'
       });
     }
@@ -1596,7 +1596,7 @@
     const preferredCode = applyCode || portableCode;
     const spCmd = preferredCode ? `/sp applyedits ${preferredCode}` : '';
     const portableCodeOnly = preferredCode.startsWith('sp1_') || preferredCode.startsWith('sp2_');
-    const spbCmd = portableCodeOnly ? `/spb applyedits ${preferredCode}` : '';
+    const spbCmd = portableCodeOnly ? `/stonyperms applyedits ${preferredCode}` : '';
     const tooLong = preferredCode.length > 256;
 
     let banner = '';
@@ -1644,7 +1644,7 @@
           </div>
         </div>
         <div class="field-group" style="display:${spbCmd ? 'block' : 'none'}">
-          <label>Backend Bridge Command (/spb applyedits)</label>
+          <label>Backend Server Command (/stonyperms applyedits)</label>
           <div style="display:flex;gap:8px">
             <input type="text" readonly class="field-input" style="font-family:var(--mono)" id="save-spb-cmd" value="${esc(spbCmd)}">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-spb">Copy</button>
@@ -1672,7 +1672,7 @@
           </div>
         </div>
         <div class="field-group" style="display:${spbCmd ? 'block' : 'none'}">
-          <label>Backend Bridge Command (/spb applyedits)</label>
+          <label>Backend Server Command (/stonyperms applyedits)</label>
           <div style="display:flex;gap:8px">
             <input type="text" readonly class="field-input" style="font-family:var(--mono)" id="save-spb-cmd" value="${esc(spbCmd)}">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-spb">Copy</button>
@@ -1696,7 +1696,7 @@
     const btnSp = document.getElementById('btn-copy-sp');
     if (btnSp) btnSp.onclick = () => copyText('save-sp-cmd', 'Copied /sp applyedits command!');
     const btnSpb = document.getElementById('btn-copy-spb');
-    if (btnSpb) btnSpb.onclick = () => copyText('save-spb-cmd', 'Copied /spb applyedits command!');
+    if (btnSpb) btnSpb.onclick = () => copyText('save-spb-cmd', 'Copied /stonyperms applyedits command!');
     const btnJson = document.getElementById('btn-download-json');
     if (btnJson) btnJson.onclick = () => {
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });

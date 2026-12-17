@@ -227,11 +227,11 @@ window.STONYPERMS_WIKI = [
     title: "Web Editor",
     html: `
       <h1>Web Permissions Editor</h1>
-      <p>Launch from Gate (<code>/sp editor</code>) or backend servers (<code>/spb editor</code>), or jump straight into a target with <code>/sp user &lt;name&gt; editor</code>, <code>/sp group &lt;name&gt; editor</code>, or <code>/sp track &lt;name&gt; editor</code>.</p>
+      <p>Launch from Gate (<code>/sp editor</code>) or backend servers (<code>/stonyperms editor</code>), or jump straight into a target with <code>/sp user &lt;name&gt; editor</code>, <code>/sp group &lt;name&gt; editor</code>, or <code>/sp track &lt;name&gt; editor</code>.</p>
       <ul>
         <li><strong>Live Color &amp; Inherited Inspector:</strong> Preview resolved chat/tab prefixes in real time and inspect inherited permissions from parent groups with one-click overrides.</li>
         <li><strong>Live Save (<code>Ctrl+S</code>):</strong> When Gate HTTP API is reachable, clicking <strong>Save</strong> applies changes immediately via <code>POST /v1/editor/sessions/{token}/save</code> and broadcasts SSE updates across backends.</li>
-        <li><strong>Portable Offline Mode:</strong> Generates a compact gzipped <code>sp1_...</code> code you can apply in game via <code>/sp applyedits &lt;code&gt;</code> or <code>/spb applyedits &lt;code&gt;</code>.</li>
+        <li><strong>Portable Offline Mode:</strong> Generates a compact gzipped <code>sp1_...</code> code you can apply in game via <code>/sp applyedits &lt;code&gt;</code> or <code>/stonyperms applyedits &lt;code&gt;</code>.</li>
       </ul>
     `
   },
@@ -256,7 +256,7 @@ window.STONYPERMS_WIKI = [
       <h1>Permission Tree Viewer</h1>
       <p>Build an interactive hierarchy of all known Gate proxy permissions, stored nodes, and backend Paper/Bukkit/Fabric registered nodes:</p>
       <pre><code>/sp tree [prefix]
-/spb tree [prefix]</code></pre>
+/stonyperms tree [prefix]</code></pre>
     `
   },
   {
