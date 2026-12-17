@@ -1,0 +1,71 @@
+name: Feature request
+description: Ask for behaviour that does not exist yet.
+title: "[feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is the reference implementation of a data model two other plugins
+        speak, so a proposal that changes the model, the spec or the HTTP API usually becomes
+        a change in `gate-stonyperms`, [`stonyperms-pumpkin`](https://github.com/andreisugu/stonyperms-pumpkin)
+        and [`stonyperms-java`](https://github.com/andreisugu/stonyperms-java) together. Say so
+        below if that is what you are asking for; it changes the shape of the answer.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do, and where the current behaviour stops you. A workflow is more useful than a proposed API.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like instead
+      description: The behaviour, not necessarily the implementation. A command line or config fragment is a good way to write it down.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which surface
+      description: Where the change would be visible. Pick the closest one.
+      options:
+        - Commands and tab completion
+        - HTTP API or SSE
+        - Storage backend
+        - Permission engine or evaluation
+        - Web editor
+        - Config or installation
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried or considered
+      description: A workaround you already use, another plugin that does this, or the reason an existing feature does not cover it.
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Version you are running
+      description: From `./scripts/git-version.sh`, or the plugin version Gate lists. Useful because a proposal may already be on `main`.
+      placeholder: 0.4.0
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: before
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and the documentation.
+          required: true
+        - label: This is not a security vulnerability, which belongs in the private advisory form.
+          required: true

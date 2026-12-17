@@ -1,0 +1,102 @@
+name: Bug report
+description: Something behaves differently from what the documentation says.
+title: "[bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to write this up. If what you have is a **security
+        vulnerability**, stop here and use
+        [the private advisory form](https://github.com/andreisugu/gate-stonyperms/security/advisories/new)
+        instead — see [SECURITY.md](https://github.com/andreisugu/gate-stonyperms/blob/main/SECURITY.md).
+        Extract tokens, player addresses and player data before pasting anything below.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: |
+        Run `./scripts/git-version.sh` in your checkout, or read the plugin version Gate lists
+        for a running proxy. A `0.4.0-dev.N+g<sha>` build is a commit, not a release; `(devel)`
+        means the proxy was built from a working copy, so give the commit instead.
+      placeholder: 0.4.0
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Proxy and Go version
+      description: |
+        The Gate version the plugin runs inside, the Go version used to build the proxy, and
+        how the plugin got there: pinned in `plugins.txt` for `gate-plugin-builder`, or
+        imported from your own `main.go`.
+      placeholder: Gate 0.6x, Go 1.26.9, pinned in plugins.txt
+    validations:
+      required: true
+
+  - type: dropdown
+    id: storage
+    attributes:
+      label: Storage backend
+      description: The `storage_type` in effect when the problem appeared. See the README for the four.
+      options:
+        - JSON file (default)
+        - SQLite
+        - MariaDB / MySQL
+        - PostgreSQL
+        - Not applicable to this report
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence that still shows the problem. A config fragment helps more than a description of one.
+      placeholder: |
+        1. Configure `storage_type = "sqlite"` and start the proxy.
+        2. Run `/spb user info <player>`.
+        3. ...
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What you expected, and the documentation that says so, if there is one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead. An error code or a log line is worth more than a summary of them.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and configuration
+      description: |
+        The relevant log lines and the config that produced them. Redact tokens, addresses and
+        player data; a leaked write token has to be rotated, so do not send one.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: before
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and the documentation.
+          required: true
+        - label: I removed tokens, addresses and player data from this report.
+          required: true
+        - label: This is not a security vulnerability, which belongs in the private advisory form.
+          required: true
